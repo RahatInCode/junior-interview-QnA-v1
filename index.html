@@ -1,0 +1,2179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Junior Dev Interview Prep — Rahat</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Syne:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --surface2: #1a1a24;
+    --border: #2a2a3a;
+    --accent: #7c6fcd;
+    --accent2: #f0a500;
+    --accent3: #3ecf8e;
+    --accent4: #e05c5c;
+    --accent5: #5ca8e0;
+    --text: #e8e6f0;
+    --muted: #888898;
+    --tag-js: #f7df1e22;
+    --tag-js-border: #f7df1e55;
+    --tag-react: #61dafb22;
+    --tag-react-border: #61dafb55;
+    --tag-node: #3ecf8e22;
+    --tag-node-border: #3ecf8e55;
+    --tag-mongo: #4db33d22;
+    --tag-mongo-border: #4db33d55;
+    --tag-html: #e3442422;
+    --tag-html-border: #e3442455;
+    --tag-git: #f0a50022;
+    --tag-git-border: #f0a50055;
+    --tag-dsa: #7c6fcd22;
+    --tag-dsa-border: #7c6fcd55;
+    --tag-behav: #e05c5c22;
+    --tag-behav-border: #e05c5c55;
+    --tag-system: #5ca8e022;
+    --tag-system-border: #5ca8e055;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Syne', sans-serif;
+    min-height: 100vh;
+    padding: 0;
+  }
+
+  /* HEADER */
+  header {
+    background: linear-gradient(135deg, #0d0d1a 0%, #13131f 50%, #0a0a14 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 36px 40px 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, #7c6fcd18 0%, transparent 70%);
+    pointer-events: none;
+  }
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: 20%;
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, #f0a50010 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .header-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .header-title {
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+  .header-title span { color: var(--accent); }
+  .header-sub {
+    color: var(--muted);
+    font-size: 0.85rem;
+    margin-top: 8px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .stats-bar {
+    display: flex;
+    gap: 20px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+  }
+  .stat {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-size: 0.78rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .stat strong { color: var(--accent2); font-size: 1.1rem; }
+
+  /* CONTROLS */
+  .controls {
+    padding: 20px 40px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .search-box {
+    flex: 1;
+    min-width: 200px;
+    max-width: 320px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 9px 14px;
+    color: var(--text);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.82rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .search-box:focus { border-color: var(--accent); }
+  .search-box::placeholder { color: var(--muted); }
+
+  .filter-btn {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 8px 14px;
+    color: var(--muted);
+    font-family: 'Syne', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .filter-btn:hover { border-color: var(--accent); color: var(--text); }
+  .filter-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .filter-btn.all.active { background: var(--accent2); border-color: var(--accent2); }
+
+  .progress-info {
+    margin-left: auto;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .progress-info span { color: var(--accent3); }
+
+  /* MAIN CONTENT */
+  main {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 32px 40px 60px;
+  }
+
+  .category-section { margin-bottom: 48px; }
+  .category-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .category-icon { font-size: 1.3rem; }
+  .category-name {
+    font-size: 1.1rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .category-count {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 2px 10px;
+    font-size: 0.72rem;
+    color: var(--muted);
+    font-family: 'JetBrains Mono', monospace;
+    margin-left: auto;
+  }
+
+  /* QUESTION CARD */
+  .q-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 10px;
+    overflow: hidden;
+    transition: border-color 0.2s, transform 0.15s;
+  }
+  .q-card:hover { border-color: #3a3a50; }
+  .q-card.done { border-color: #3ecf8e30; background: #0a1a12; }
+  .q-card.done .q-header { opacity: 0.7; }
+
+  .q-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 16px 18px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .q-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--muted);
+    min-width: 28px;
+    padding-top: 2px;
+  }
+  .q-text {
+    flex: 1;
+    font-size: 0.92rem;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--text);
+  }
+  .q-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .check-btn {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    border: 2px solid var(--border);
+    background: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    transition: all 0.2s;
+    color: transparent;
+  }
+  .check-btn:hover { border-color: var(--accent3); }
+  .q-card.done .check-btn {
+    background: var(--accent3);
+    border-color: var(--accent3);
+    color: #fff;
+  }
+  .chevron {
+    color: var(--muted);
+    font-size: 0.8rem;
+    transition: transform 0.25s;
+  }
+  .q-card.open .chevron { transform: rotate(180deg); }
+
+  .q-body {
+    display: none;
+    padding: 0 18px 18px 60px;
+    border-top: 1px solid var(--border);
+  }
+  .q-card.open .q-body { display: block; }
+
+  .answer-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin: 14px 0 8px;
+  }
+  .answer-text {
+    font-size: 0.87rem;
+    line-height: 1.75;
+    color: #c8c6d8;
+  }
+  .answer-text code {
+    background: #1e1e2e;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1px 6px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.82em;
+    color: var(--accent2);
+  }
+  .answer-text pre {
+    background: #0d0d1a;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin: 10px 0;
+    overflow-x: auto;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    line-height: 1.6;
+    color: #a8d8a8;
+  }
+  .tip-box {
+    background: #1a1a0a;
+    border: 1px solid #f0a50033;
+    border-left: 3px solid var(--accent2);
+    border-radius: 0 8px 8px 0;
+    padding: 10px 14px;
+    margin-top: 12px;
+    font-size: 0.82rem;
+    color: #d4c890;
+  }
+  .tip-box strong { color: var(--accent2); }
+
+  /* TAG COLORS */
+  .tag {
+    font-size: 0.65rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .tag-js { background: var(--tag-js); border: 1px solid var(--tag-js-border); color: #f7df1e; }
+  .tag-react { background: var(--tag-react); border: 1px solid var(--tag-react-border); color: #61dafb; }
+  .tag-node { background: var(--tag-node); border: 1px solid var(--tag-node-border); color: #3ecf8e; }
+  .tag-mongo { background: var(--tag-mongo); border: 1px solid var(--tag-mongo-border); color: #4db33d; }
+  .tag-html { background: var(--tag-html); border: 1px solid var(--tag-html-border); color: #e34424; }
+  .tag-git { background: var(--tag-git); border: 1px solid var(--tag-git-border); color: #f0a500; }
+  .tag-dsa { background: var(--tag-dsa); border: 1px solid var(--tag-dsa-border); color: #9d8fe8; }
+  .tag-behav { background: var(--tag-behav); border: 1px solid var(--tag-behav-border); color: #e05c5c; }
+  .tag-system { background: var(--tag-system); border: 1px solid var(--tag-system-border); color: #5ca8e0; }
+
+  .difficulty {
+    font-size: 0.62rem;
+    padding: 2px 7px;
+    border-radius: 20px;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+  }
+  .diff-easy { background: #3ecf8e18; color: var(--accent3); border: 1px solid #3ecf8e40; }
+  .diff-med { background: #f0a50018; color: var(--accent2); border: 1px solid #f0a50040; }
+  .diff-hard { background: #e05c5c18; color: var(--accent4); border: 1px solid #e05c5c40; }
+
+  .no-results {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--muted);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    display: none;
+  }
+
+  /* PROGRESS BAR */
+  .overall-progress {
+    padding: 14px 40px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .progress-bar-wrap {
+    flex: 1;
+    background: var(--surface2);
+    border-radius: 20px;
+    height: 6px;
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent3));
+    border-radius: 20px;
+    transition: width 0.4s ease;
+    width: 0%;
+  }
+  .progress-text {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .progress-pct { color: var(--accent3); font-weight: 700; }
+
+  @media (max-width: 700px) {
+    header { padding: 24px 20px 20px; }
+    .controls { padding: 14px 20px; }
+    main { padding: 20px 16px 40px; }
+    .header-title { font-size: 1.4rem; }
+    .q-body { padding-left: 18px; }
+    .overall-progress { padding: 10px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div>
+      <div class="header-title">Junior Dev <span>Interview</span> Prep</div>
+      <div class="header-sub">// MERN Stack · 2026 Edition · Rahat Ahmed</div>
+    </div>
+  </div>
+  <div class="stats-bar">
+    <div class="stat">📦 <strong id="total-count">0</strong> Questions</div>
+    <div class="stat">✅ <strong id="done-count">0</strong> Studied</div>
+    <div class="stat">🗂 <strong>9</strong> Categories</div>
+    <div class="stat">⏱ Est. <strong>~8hrs</strong> to cover all</div>
+  </div>
+</header>
+
+<div class="overall-progress">
+  <div class="progress-bar-wrap">
+    <div class="progress-bar-fill" id="progress-fill"></div>
+  </div>
+  <div class="progress-text"><span class="progress-pct" id="progress-pct">0%</span> complete</div>
+</div>
+
+<div class="controls">
+  <input class="search-box" type="text" id="search" placeholder="Search questions..." />
+  <button class="filter-btn all active" data-filter="all">All</button>
+  <button class="filter-btn" data-filter="js">JS</button>
+  <button class="filter-btn" data-filter="react">React</button>
+  <button class="filter-btn" data-filter="node">Node</button>
+  <button class="filter-btn" data-filter="mongo">MongoDB</button>
+  <button class="filter-btn" data-filter="html">HTML/CSS</button>
+  <button class="filter-btn" data-filter="git">Git</button>
+  <button class="filter-btn" data-filter="dsa">DSA</button>
+  <button class="filter-btn" data-filter="system">System</button>
+  <button class="filter-btn" data-filter="behav">Behavioral</button>
+  <div class="progress-info" id="filter-info">Showing <span id="visible-count">0</span> questions</div>
+</div>
+
+<main id="main-content">
+  <div class="no-results" id="no-results">No questions match your search.</div>
+</main>
+
+<script>
+const data = {
+  js: {
+    label: "JavaScript Fundamentals",
+    icon: "⚡",
+    tag: "tag-js",
+    tagLabel: "JS",
+    questions: [
+      {
+        q: "What is the difference between var, let, and const?",
+        diff: "easy",
+        a: `<strong>var</strong> is function-scoped, can be re-declared, and is hoisted (initialized as undefined). <strong>let</strong> is block-scoped, cannot be re-declared in the same scope, also hoisted but not initialized (TDZ). <strong>const</strong> is block-scoped, must be initialized at declaration, and cannot be reassigned — but if it holds an object/array, the contents can still be mutated.
+
+<pre>var x = 1;     // function-scoped, hoisted
+let y = 2;     // block-scoped
+const z = 3;   // block-scoped, no reassign</pre>
+<pre>// TDZ example
+console.log(a); // ReferenceError
+let a = 5;</pre>`,
+        tip: "💡 <strong>Interview answer pattern:</strong> Always mention scope, hoisting, and TDZ for let/const. Shows depth."
+      },
+      {
+        q: "What is hoisting in JavaScript?",
+        diff: "easy",
+        a: `Hoisting is JavaScript's behavior of moving declarations to the top of their scope before code execution. <strong>var</strong> declarations are hoisted and initialized as <code>undefined</code>. Function declarations are fully hoisted (you can call them before they appear). <code>let</code> and <code>const</code> are hoisted but NOT initialized — accessing them before declaration throws a <strong>ReferenceError</strong> (this gap is called the Temporal Dead Zone).
+
+<pre>console.log(name); // undefined (not error)
+var name = "Rahat";
+
+greet(); // works fine
+function greet() { console.log("Hello"); }
+
+console.log(age); // ReferenceError
+let age = 23;</pre>`,
+        tip: "💡 Interviewers love the TDZ detail. Most candidates say 'let/const aren't hoisted' — that's technically wrong. They are hoisted but not initialized."
+      },
+      {
+        q: "What is a closure?",
+        diff: "med",
+        a: `A closure is a function that retains access to its outer scope's variables even after the outer function has returned. The inner function "closes over" the variables.
+
+<pre>function counter() {
+  let count = 0; // outer variable
+  return function() {
+    count++;       // inner function remembers count
+    return count;
+  };
+}
+const increment = counter();
+console.log(increment()); // 1
+console.log(increment()); // 2
+console.log(increment()); // 3</pre>
+
+Real-world use: data privacy (module pattern), memoization, event handlers, setTimeout callbacks.`,
+        tip: "💡 Be ready to explain WHY closures are useful, not just what they are. Data encapsulation is the go-to example."
+      },
+      {
+        q: "Explain the event loop in JavaScript.",
+        diff: "med",
+        a: `JavaScript is single-threaded. The event loop is how it handles async operations without blocking. The execution flow:
+
+1. <strong>Call Stack</strong> — executes synchronous code
+2. <strong>Web APIs</strong> — handle async tasks (setTimeout, fetch, DOM events)
+3. <strong>Callback/Task Queue</strong> — holds completed async callbacks
+4. <strong>Microtask Queue</strong> — holds Promise callbacks (higher priority than task queue)
+5. <strong>Event Loop</strong> — when call stack is empty, it first drains microtasks, then takes one task from task queue
+
+<pre>console.log("1");
+setTimeout(() => console.log("3"), 0);
+Promise.resolve().then(() => console.log("2"));
+console.log("4");
+// Output: 1, 4, 2, 3</pre>
+
+Promises (microtasks) always run before setTimeout (macrotasks).`,
+        tip: "💡 The order of 1, 4, 2, 3 is a classic interview test. Memorize the microtask vs macrotask priority."
+      },
+      {
+        q: "What is the difference between == and ===?",
+        diff: "easy",
+        a: `<strong>==</strong> (loose equality) performs type coercion before comparison. <strong>===</strong> (strict equality) checks both value AND type — no coercion.
+
+<pre>0 == false    // true  (false coerces to 0)
+0 === false   // false (number vs boolean)
+"" == false   // true
+null == undefined // true
+null === undefined // false</pre>
+
+Always use <code>===</code> in real code. <code>==</code> causes subtle, hard-to-find bugs.`,
+        tip: "💡 Memorize the weird ones: null == undefined is true, null === undefined is false."
+      },
+      {
+        q: "What are Promises and how do they work?",
+        diff: "med",
+        a: `A Promise represents a value that may be available now, in the future, or never. It has 3 states: <strong>pending</strong>, <strong>fulfilled</strong>, <strong>rejected</strong>.
+
+<pre>const promise = new Promise((resolve, reject) => {
+  // async work here
+  if (success) resolve(data);
+  else reject(error);
+});
+
+promise
+  .then(data => console.log(data))   // fulfilled
+  .catch(err => console.log(err))    // rejected
+  .finally(() => console.log("done")); // always runs</pre>
+
+<strong>Promise.all()</strong> — runs all in parallel, fails if any fails.
+<strong>Promise.allSettled()</strong> — runs all, reports each result regardless.
+<strong>Promise.race()</strong> — resolves/rejects with the first one to finish.`,
+        tip: "💡 Know the difference between Promise.all and Promise.allSettled. Very common follow-up."
+      },
+      {
+        q: "What is async/await and how does it relate to Promises?",
+        diff: "easy",
+        a: `async/await is syntactic sugar over Promises. It makes async code look synchronous and easier to read. An <code>async</code> function always returns a Promise. <code>await</code> pauses execution inside the async function until the Promise resolves.
+
+<pre>// Promise way
+fetch(url).then(res => res.json()).then(data => console.log(data));
+
+// async/await way
+async function getData() {
+  try {
+    const res = await fetch(url);
+    const data = await res.json();
+    console.log(data);
+  } catch (err) {
+    console.error(err);
+  }
+}</pre>`,
+        tip: "💡 Always wrap await in try/catch — forgetting this is the #1 junior mistake interviewers look for."
+      },
+      {
+        q: "What is the 'this' keyword in JavaScript?",
+        diff: "med",
+        a: `<code>this</code> refers to the object that is executing the current function. Its value depends on HOW the function is called:
+
+<strong>Regular function:</strong> <code>this</code> = the calling object (or global/undefined in strict mode)
+<strong>Arrow function:</strong> <code>this</code> = inherited from parent scope (lexical this — does NOT have its own this)
+<strong>Method:</strong> <code>this</code> = the object the method belongs to
+<strong>Constructor (new):</strong> <code>this</code> = new instance being created
+<strong>Event listener:</strong> <code>this</code> = the element that received the event
+
+<pre>const obj = {
+  name: "Rahat",
+  greet: function() { console.log(this.name); }, // "Rahat"
+  greetArrow: () => { console.log(this.name); }  // undefined (no own this)
+};</pre>`,
+        tip: "💡 Arrow functions are the trap. They don't have their own 'this'. Very common interview question."
+      },
+      {
+        q: "What is the difference between null and undefined?",
+        diff: "easy",
+        a: `<strong>undefined</strong>: variable is declared but not assigned a value. JavaScript sets this automatically.
+<strong>null</strong>: intentional absence of value. Developer explicitly sets it.
+
+<pre>let x;           // undefined (automatic)
+let y = null;    // null (intentional)
+
+typeof undefined // "undefined"
+typeof null      // "object" (famous JS bug — not fixed for backward compatibility)</pre>`,
+        tip: "💡 The typeof null === 'object' is a famous JS quirk. Mentioning it shows you know your language well."
+      },
+      {
+        q: "What are arrow functions and how are they different from regular functions?",
+        diff: "easy",
+        a: `Arrow functions have a shorter syntax and key behavioral differences:
+• No own <code>this</code> binding (lexical this)
+• No <code>arguments</code> object
+• Cannot be used as constructors (<code>new</code> throws error)
+• Cannot be used as generator functions
+
+<pre>// Regular function
+function add(a, b) { return a + b; }
+
+// Arrow function
+const add = (a, b) => a + b;
+
+// Single param — no parens needed
+const double = x => x * 2;
+
+// Returning an object
+const getObj = () => ({ name: "Rahat" });</pre>`,
+        tip: "💡 Know when NOT to use arrow functions: object methods, event listeners where you need 'this', constructors."
+      },
+      {
+        q: "What is destructuring in JavaScript?",
+        diff: "easy",
+        a: `Destructuring is a syntax to unpack values from arrays or properties from objects into variables.
+
+<pre>// Array destructuring
+const [a, b, ...rest] = [1, 2, 3, 4];
+// a=1, b=2, rest=[3,4]
+
+// Object destructuring
+const { name, age, city = "Khulna" } = user;
+// city has a default value
+
+// Function parameter destructuring
+function greet({ name, age }) {
+  console.log(\`\${name} is \${age}\`);
+}
+
+// Renaming
+const { name: userName } = user;</pre>`,
+        tip: "💡 Destructuring in function parameters is heavily used in React (props). Know this cold."
+      },
+      {
+        q: "What is the spread operator and rest parameter?",
+        diff: "easy",
+        a: `Both use <code>...</code> syntax but in different contexts:
+
+<strong>Spread</strong> — expands an iterable into individual elements (in function calls, array literals, object literals)
+<strong>Rest</strong> — collects multiple elements into a single array (in function parameters, destructuring)
+
+<pre>// Spread - expanding
+const arr1 = [1, 2];
+const arr2 = [...arr1, 3, 4]; // [1,2,3,4]
+
+const obj2 = { ...obj1, newProp: "value" }; // shallow clone + add
+
+// Rest - collecting
+function sum(...numbers) {
+  return numbers.reduce((acc, n) => acc + n, 0);
+}
+sum(1, 2, 3, 4); // 10</pre>`
+      },
+      {
+        q: "What are the different ways to loop/iterate in JavaScript?",
+        diff: "easy",
+        a: `<pre>// for — classic, works everywhere
+for (let i = 0; i < arr.length; i++) {}
+
+// for...of — iterates values (arrays, strings, Maps, Sets)
+for (const item of arr) {}
+
+// for...in — iterates keys/indices (avoid for arrays)
+for (const key in obj) {}
+
+// forEach — array method, no return, can't break/continue
+arr.forEach((item, index) => {});
+
+// map — returns new array with transformed values
+const doubled = arr.map(x => x * 2);
+
+// filter — returns new array with matching values
+const evens = arr.filter(x => x % 2 === 0);
+
+// reduce — reduces array to single value
+const sum = arr.reduce((acc, x) => acc + x, 0);</pre>`,
+        tip: "💡 Know when to use each: map/filter/reduce for functional patterns, for...of for general iteration, forEach when you don't need a return value."
+      },
+      {
+        q: "What is prototypal inheritance in JavaScript?",
+        diff: "med",
+        a: `JavaScript uses prototypal inheritance — objects inherit directly from other objects via a prototype chain. Every object has a hidden <code>[[Prototype]]</code> property pointing to another object. When you access a property, JS walks up the chain until it finds it or hits null.
+
+<pre>function Animal(name) {
+  this.name = name;
+}
+Animal.prototype.speak = function() {
+  console.log(this.name + " makes a sound");
+};
+
+function Dog(name) {
+  Animal.call(this, name); // inherit properties
+}
+Dog.prototype = Object.create(Animal.prototype);
+Dog.prototype.bark = function() { console.log("Woof!"); };</pre>
+
+ES6 <code>class</code> is syntactic sugar over this — it still uses prototypal inheritance under the hood.`,
+        tip: "💡 Interviewers ask this to test if you understand that JS class is just syntactic sugar, not a real class-based language."
+      },
+      {
+        q: "What is the difference between map(), filter(), and reduce()?",
+        diff: "easy",
+        a: `<strong>map()</strong> — transforms each element, returns new array of same length.
+<strong>filter()</strong> — returns new array with only elements that pass a test.
+<strong>reduce()</strong> — accumulates all elements into a single value (can be anything).
+
+<pre>const nums = [1, 2, 3, 4, 5];
+
+// map — double each
+nums.map(n => n * 2); // [2,4,6,8,10]
+
+// filter — only evens
+nums.filter(n => n % 2 === 0); // [2,4]
+
+// reduce — sum
+nums.reduce((acc, n) => acc + n, 0); // 15
+
+// reduce — count occurrences
+const words = ['a', 'b', 'a', 'c', 'a', 'b'];
+words.reduce((acc, w) => {
+  acc[w] = (acc[w] || 0) + 1;
+  return acc;
+}, {}); // {a:3, b:2, c:1}</pre>`
+      },
+      {
+        q: "What is localStorage vs sessionStorage vs cookies?",
+        diff: "easy",
+        a: `All three store data in the browser but differ in scope and lifetime:
+
+| Feature | localStorage | sessionStorage | Cookie |
+|---|---|---|---|
+| Lifetime | Until cleared | Until tab closes | Expiry date |
+| Capacity | ~5MB | ~5MB | ~4KB |
+| Sent to server | No | No | Yes (every request) |
+| Access | JS only | JS only | JS + Server |
+
+<pre>localStorage.setItem('key', 'value');
+localStorage.getItem('key');
+localStorage.removeItem('key');
+localStorage.clear();</pre>
+
+Cookies are the only one sent with every HTTP request — used for auth tokens with HttpOnly flag for security.`,
+        tip: "💡 HttpOnly cookies can't be accessed by JS — this prevents XSS attacks. Know this for security questions."
+      },
+      {
+        q: "What is debouncing and throttling?",
+        diff: "med",
+        a: `Both limit how often a function runs, but differently:
+
+<strong>Debouncing</strong> — delays execution until after a period of inactivity. Useful for search input (wait until user stops typing).
+<strong>Throttling</strong> — limits execution to once per interval regardless of how many times triggered. Useful for scroll events.
+
+<pre>// Debounce
+function debounce(fn, delay) {
+  let timer;
+  return function(...args) {
+    clearTimeout(timer);
+    timer = setTimeout(() => fn(...args), delay);
+  };
+}
+const handleSearch = debounce(fetchResults, 500);
+
+// Throttle
+function throttle(fn, limit) {
+  let lastCall = 0;
+  return function(...args) {
+    const now = Date.now();
+    if (now - lastCall >= limit) {
+      lastCall = now;
+      fn(...args);
+    }
+  };
+}</pre>`,
+        tip: "💡 Search input = debounce. Scroll/resize handlers = throttle. This is asked surprisingly often in junior interviews."
+      }
+    ]
+  },
+
+  react: {
+    label: "React",
+    icon: "⚛️",
+    tag: "tag-react",
+    tagLabel: "React",
+    questions: [
+      {
+        q: "What is the virtual DOM and why does React use it?",
+        diff: "easy",
+        a: `The virtual DOM (VDOM) is a lightweight JavaScript representation of the actual DOM kept in memory. When state changes, React creates a new virtual DOM tree, diffs it with the previous one (reconciliation), and updates only the changed parts in the real DOM.
+
+Why? Direct DOM manipulation is slow. Batch updating via VDOM is much more efficient than updating the real DOM for every state change. React uses a diffing algorithm (O(n) heuristics) to minimize actual DOM operations.`,
+        tip: "💡 Mention the reconciliation/diffing process. Just saying 'it's faster' is a weak answer."
+      },
+      {
+        q: "What are React hooks? Name the most common ones.",
+        diff: "easy",
+        a: `Hooks are functions that let functional components use React features (state, lifecycle, context, etc.) that were previously only available in class components.
+
+<strong>Most common:</strong>
+• <code>useState</code> — local component state
+• <code>useEffect</code> — side effects (API calls, subscriptions, DOM manipulation)
+• <code>useContext</code> — consume React context
+• <code>useRef</code> — mutable ref, DOM access, persist values without re-render
+• <code>useMemo</code> — memoize expensive computed values
+• <code>useCallback</code> — memoize functions so they don't recreate on every render
+• <code>useReducer</code> — complex state logic (like Redux but local)
+• <code>useLayoutEffect</code> — like useEffect but fires synchronously after DOM mutations`,
+        tip: "💡 Know the difference between useMemo and useCallback — one memoizes a value, the other memoizes a function."
+      },
+      {
+        q: "What is useState and how does it work?",
+        diff: "easy",
+        a: `<code>useState</code> declares a state variable in a functional component. It returns an array with the current state value and a setter function. Calling the setter triggers a re-render.
+
+<pre>const [count, setCount] = useState(0);
+const [user, setUser] = useState(null);
+const [items, setItems] = useState([]);
+
+// Update state
+setCount(count + 1);
+
+// Functional update (use when new state depends on old state)
+setCount(prev => prev + 1);
+
+// Updating object state — always spread to avoid mutation
+setUser(prev => ({ ...prev, name: "Rahat" }));</pre>`,
+        tip: "💡 Always use functional update form when new state depends on old state — avoids stale closure bugs."
+      },
+      {
+        q: "What is useEffect and what are its dependency array behaviors?",
+        diff: "med",
+        a: `<code>useEffect</code> runs side effects after render. The dependency array controls WHEN it runs:
+
+<pre>// Runs after every render
+useEffect(() => { ... });
+
+// Runs only once (on mount)
+useEffect(() => { ... }, []);
+
+// Runs when 'id' or 'filter' changes
+useEffect(() => { ... }, [id, filter]);
+
+// Cleanup — runs before next effect or unmount
+useEffect(() => {
+  const timer = setInterval(() => {}, 1000);
+  return () => clearInterval(timer); // cleanup
+}, []);</pre>
+
+Common uses: fetching data, setting up subscriptions/timers, updating document title, integrating with third-party libraries.`,
+        tip: "💡 Cleanup function is very commonly asked. Forgetting cleanup causes memory leaks — interviewers specifically look for this."
+      },
+      {
+        q: "What is the difference between useMemo and useCallback?",
+        diff: "med",
+        a: `<strong>useMemo</strong> — memoizes a <em>computed value</em>. Re-computes only when dependencies change.
+<strong>useCallback</strong> — memoizes a <em>function definition</em>. Returns the same function reference unless dependencies change.
+
+<pre>// useMemo — expensive calculation
+const filteredList = useMemo(() => {
+  return bigList.filter(item => item.active);
+}, [bigList]);
+
+// useCallback — stable function reference for child component
+const handleClick = useCallback(() => {
+  doSomething(id);
+}, [id]);
+
+// useCallback is essentially:
+const fn = useMemo(() => () => doSomething(id), [id]);</pre>
+
+Use them to prevent unnecessary re-renders of child components that receive these as props.`,
+        tip: "💡 Don't over-optimize — only use these when you can measure a performance problem. Over-memoization is also a common junior mistake."
+      },
+      {
+        q: "What is prop drilling and how do you solve it?",
+        diff: "easy",
+        a: `Prop drilling is when you pass props through multiple layers of components just to get data to a deeply nested component that actually needs it — even though intermediate components don't use it.
+
+<strong>Solutions:</strong>
+1. <strong>React Context API</strong> — built-in, best for low-frequency updates (theme, auth, language)
+2. <strong>State management libraries</strong> — Zustand, Redux Toolkit for complex/frequent state
+3. <strong>Component composition</strong> — restructure components to avoid the need
+4. <strong>Custom hooks</strong> — share logic without prop drilling`,
+        tip: "💡 Mention Context API limitations — it re-renders ALL consumers on every update, which is why Redux/Zustand is better for high-frequency state."
+      },
+      {
+        q: "What is the key prop in React and why is it important?",
+        diff: "easy",
+        a: `The <code>key</code> prop helps React identify which items in a list have changed, been added, or removed. React uses keys during reconciliation to decide whether to reuse or recreate DOM elements.
+
+<pre>// Wrong — using index as key causes bugs when list reorders
+{items.map((item, index) => <li key={index}>{item.name}</li>)}
+
+// Correct — use unique stable id
+{items.map(item => <li key={item.id}>{item.name}</li>)}</pre>
+
+Without keys, React has to re-render the entire list on any change. Using index as key is acceptable only if the list never reorders and items are never added/removed in the middle.`,
+        tip: "💡 Using index as key is a red flag in code reviews. Know WHY it causes bugs — component state can get mixed up when items reorder."
+      },
+      {
+        q: "What is React Context and when should you use it?",
+        diff: "med",
+        a: `Context provides a way to share values (state, functions) across the component tree without passing props at every level.
+
+<pre>// Create context
+const ThemeContext = createContext('light');
+
+// Provide at top level
+function App() {
+  const [theme, setTheme] = useState('dark');
+  return (
+    &lt;ThemeContext.Provider value={{ theme, setTheme }}&gt;
+      &lt;Children /&gt;
+    &lt;/ThemeContext.Provider&gt;
+  );
+}
+
+// Consume anywhere in the tree
+function Button() {
+  const { theme } = useContext(ThemeContext);
+  return &lt;button className={theme}&gt;Click&lt;/button&gt;;
+}</pre>
+
+<strong>Good for:</strong> auth state, theme, language/i18n, user preferences.
+<strong>Not great for:</strong> frequently changing state (causes all consumers to re-render).`
+      },
+      {
+        q: "What is the difference between controlled and uncontrolled components?",
+        diff: "med",
+        a: `<strong>Controlled</strong> — form element value is controlled by React state. Every keystroke updates state, React drives the input.
+<strong>Uncontrolled</strong> — form element manages its own state internally in the DOM. You access it via a ref.
+
+<pre>// Controlled — React controls the value
+const [name, setName] = useState('');
+&lt;input value={name} onChange={e => setName(e.target.value)} /&gt;
+
+// Uncontrolled — DOM controls its own state
+const inputRef = useRef();
+&lt;input ref={inputRef} /&gt;
+// Access value: inputRef.current.value</pre>
+
+Controlled is preferred in React because it gives you full control (validation, conditional fields, etc.).`,
+        tip: "💡 React Hook Form library uses uncontrolled components for performance — worth mentioning in interviews."
+      },
+      {
+        q: "What is React Router and how does client-side routing work?",
+        diff: "easy",
+        a: `React Router enables navigation in a SPA without full page reloads. It intercepts URL changes and renders different components based on the route — all client-side.
+
+<pre>// React Router v6
+import { BrowserRouter, Routes, Route, Link, useNavigate } from 'react-router-dom';
+
+function App() {
+  return (
+    &lt;BrowserRouter&gt;
+      &lt;Routes&gt;
+        &lt;Route path="/" element={&lt;Home /&gt;} /&gt;
+        &lt;Route path="/about" element={&lt;About /&gt;} /&gt;
+        &lt;Route path="/user/:id" element={&lt;UserPage /&gt;} /&gt;
+        &lt;Route path="*" element={&lt;NotFound /&gt;} /&gt;
+      &lt;/Routes&gt;
+    &lt;/BrowserRouter&gt;
+  );
+}
+
+// Access params
+const { id } = useParams();
+
+// Programmatic navigation
+const navigate = useNavigate();
+navigate('/dashboard');</pre>`
+      },
+      {
+        q: "What is component re-rendering and how do you prevent unnecessary re-renders?",
+        diff: "med",
+        a: `A React component re-renders when: its state changes, its parent re-renders, or its context value changes.
+
+<strong>Prevention strategies:</strong>
+• <code>React.memo()</code> — wraps a component so it only re-renders if props actually change
+• <code>useMemo()</code> — memoize expensive computed values
+• <code>useCallback()</code> — stable function references so memoized children don't re-render
+• <code>useRef</code> — store values that don't need to trigger re-renders
+• Split context — don't put everything in one context
+
+<pre>// React.memo
+const Button = React.memo(function Button({ onClick, label }) {
+  return &lt;button onClick={onClick}&gt;{label}&lt;/button&gt;;
+});
+// Only re-renders if onClick or label changes</pre>`,
+        tip: "💡 Premature optimization is bad. Only memoize after profiling. Interviewers like when you say this."
+      },
+      {
+        q: "What is the difference between useRef and useState?",
+        diff: "med",
+        a: `<strong>useState</strong> — changing value triggers re-render. Used for UI-relevant data.
+<strong>useRef</strong> — changing value does NOT trigger re-render. Persists across renders.
+
+<pre>// useRef uses: DOM access
+const inputRef = useRef(null);
+&lt;input ref={inputRef} /&gt;
+inputRef.current.focus(); // direct DOM access
+
+// useRef uses: storing previous value
+const prevCount = useRef(count);
+useEffect(() => { prevCount.current = count; }, [count]);
+
+// useRef uses: timer IDs (don't need re-render)
+const timerRef = useRef(null);
+timerRef.current = setInterval(() => {}, 1000);
+clearInterval(timerRef.current);</pre>`
+      }
+    ]
+  },
+
+  node: {
+    label: "Node.js & Express",
+    icon: "🟢",
+    tag: "tag-node",
+    tagLabel: "Node",
+    questions: [
+      {
+        q: "What is Node.js and what makes it different from browser JavaScript?",
+        diff: "easy",
+        a: `Node.js is a JavaScript runtime built on Chrome's V8 engine that allows running JS outside the browser — on the server. Key differences from browser JS:
+
+• No <code>window</code>, <code>document</code>, or DOM — instead has <code>process</code>, <code>global</code>
+• Has access to the file system (<code>fs</code>), network, OS via built-in modules
+• Uses CommonJS (<code>require</code>/<code>module.exports</code>) or ESM (<code>import/export</code>)
+• Single-threaded with non-blocking I/O via libuv event loop
+• Can handle thousands of concurrent connections without threads`,
+        tip: "💡 Node's strength is I/O-heavy apps (APIs, real-time). CPU-heavy tasks (video encoding) are its weakness — always mention this tradeoff."
+      },
+      {
+        q: "What is Express.js and what problem does it solve?",
+        diff: "easy",
+        a: `Express is a minimal, unopinionated web framework for Node.js. Node's built-in <code>http</code> module is very low-level — you'd write a lot of boilerplate to parse request bodies, route URLs, etc. Express solves this by providing:
+
+• Simple routing (<code>app.get</code>, <code>app.post</code>, etc.)
+• Middleware system
+• Request/response helpers
+• Error handling
+• Static file serving
+
+<pre>const express = require('express');
+const app = express();
+app.use(express.json()); // parse JSON body
+
+app.get('/users', (req, res) => {
+  res.status(200).json({ users: [] });
+});
+
+app.listen(3000, () => console.log('Server running'));</pre>`
+      },
+      {
+        q: "What is middleware in Express and how does it work?",
+        diff: "med",
+        a: `Middleware is a function with access to <code>req</code>, <code>res</code>, and <code>next</code>. It sits in the request-response cycle and can: execute code, modify req/res, end the cycle, or call <code>next()</code> to pass to the next middleware.
+
+<pre>// Middleware signature
+function myMiddleware(req, res, next) {
+  console.log(req.method, req.url); // logging
+  next(); // pass to next middleware or route handler
+}
+
+app.use(myMiddleware); // global
+app.get('/protected', authMiddleware, handler); // route-specific
+
+// Error handling middleware (4 params — must have all 4)
+app.use((err, req, res, next) => {
+  console.error(err);
+  res.status(500).json({ error: err.message });
+});</pre>
+
+Order matters — middleware runs in the order it's defined.`,
+        tip: "💡 Error handling middleware MUST have 4 parameters. Many juniors forget this and wonder why their error handler doesn't work."
+      },
+      {
+        q: "What is REST API? What are the HTTP methods and status codes?",
+        diff: "easy",
+        a: `REST (Representational State Transfer) is an architectural style for APIs. It uses HTTP methods to perform CRUD operations on resources identified by URLs.
+
+<strong>HTTP Methods:</strong>
+• <code>GET</code> — read data (no body)
+• <code>POST</code> — create data
+• <code>PUT</code> — replace entire resource
+• <code>PATCH</code> — partial update
+• <code>DELETE</code> — delete resource
+
+<strong>Key Status Codes:</strong>
+• <code>200</code> OK, <code>201</code> Created, <code>204</code> No Content
+• <code>400</code> Bad Request, <code>401</code> Unauthorized, <code>403</code> Forbidden, <code>404</code> Not Found, <code>409</code> Conflict
+• <code>500</code> Internal Server Error, <code>503</code> Service Unavailable`,
+        tip: "💡 Know the difference between 401 and 403: 401 = not authenticated (who are you?), 403 = authenticated but not authorized (I know who you are, but no access)."
+      },
+      {
+        q: "How does JWT (JSON Web Token) authentication work?",
+        diff: "med",
+        a: `JWT is a self-contained token for stateless authentication. Flow:
+
+1. User logs in → server validates credentials
+2. Server creates JWT: <code>header.payload.signature</code> (base64 encoded + signed with secret)
+3. Client stores token (memory, HttpOnly cookie)
+4. Client sends token in <code>Authorization: Bearer &lt;token&gt;</code> header
+5. Server verifies signature — no database lookup needed
+
+<pre>const jwt = require('jsonwebtoken');
+
+// Create token
+const token = jwt.sign(
+  { userId: user._id, role: user.role },
+  process.env.JWT_SECRET,
+  { expiresIn: '7d' }
+);
+
+// Verify token (middleware)
+const decoded = jwt.verify(token, process.env.JWT_SECRET);
+req.user = decoded;</pre>
+
+Stateless = scalable. But tokens can't be invalidated before expiry — use refresh token pattern + short access token TTL.`,
+        tip: "💡 Never store JWT in localStorage (XSS vulnerable). HttpOnly cookies are safer. Interviewers love this security angle."
+      },
+      {
+        q: "What is the difference between authentication and authorization?",
+        diff: "easy",
+        a: `<strong>Authentication</strong> — verifying identity. Are you who you claim to be? (Login with username/password, JWT, OAuth)
+
+<strong>Authorization</strong> — verifying permissions. What are you allowed to do? (Role-based access, admin vs user)
+
+<pre>// Authentication middleware
+const authMiddleware = (req, res, next) => {
+  const token = req.headers.authorization?.split(' ')[1];
+  if (!token) return res.status(401).json({ error: 'Not authenticated' });
+  req.user = jwt.verify(token, secret);
+  next();
+};
+
+// Authorization middleware
+const adminOnly = (req, res, next) => {
+  if (req.user.role !== 'admin')
+    return res.status(403).json({ error: 'Not authorized' });
+  next();
+};</pre>`,
+        tip: "💡 401 = authentication failed. 403 = authorization failed. Always use the correct status code."
+      },
+      {
+        q: "What is CORS and why does it matter?",
+        diff: "easy",
+        a: `CORS (Cross-Origin Resource Sharing) is a browser security mechanism that restricts web pages from making requests to a different origin (domain/port/protocol) than the one that served the page. It prevents malicious sites from reading your data from other sites.
+
+<pre>// Express — allow all origins (development only)
+const cors = require('cors');
+app.use(cors());
+
+// Production — restrict to specific origins
+app.use(cors({
+  origin: ['https://yoursite.com', 'https://www.yoursite.com'],
+  methods: ['GET', 'POST', 'PUT', 'DELETE'],
+  credentials: true // allow cookies
+}));</pre>
+
+Preflight request: browsers send an OPTIONS request first for non-simple requests. Your server must handle it.`,
+        tip: "💡 CORS errors only happen in browsers — not in Postman/Thunder Client. This is why students get confused when their API works in Postman but not the frontend."
+      },
+      {
+        q: "What is environment variable (.env) and why should you use it?",
+        diff: "easy",
+        a: `Environment variables store configuration that changes between environments (development, production) or must be kept secret — like database URLs, API keys, JWT secrets.
+
+<pre>// .env file (NEVER commit to git)
+PORT=3000
+MONGODB_URI=mongodb+srv://user:pass@cluster.net/db
+JWT_SECRET=supersecretkey
+NODE_ENV=development
+
+// Usage with dotenv
+require('dotenv').config();
+const port = process.env.PORT || 3000;
+const mongoUri = process.env.MONGODB_URI;</pre>
+
+Always add <code>.env</code> to <code>.gitignore</code>. Use <code>.env.example</code> to document what variables are needed without the actual values.`,
+        tip: "💡 Committing a .env file with real secrets to GitHub is a serious mistake — bots scrape GitHub for leaked keys within minutes."
+      }
+    ]
+  },
+
+  mongo: {
+    label: "MongoDB",
+    icon: "🍃",
+    tag: "tag-mongo",
+    tagLabel: "MongoDB",
+    questions: [
+      {
+        q: "What is MongoDB and how is it different from a relational database (SQL)?",
+        diff: "easy",
+        a: `MongoDB is a NoSQL document database. Data is stored as JSON-like documents (BSON) in collections (not tables with rows).
+
+| Feature | MongoDB | SQL (MySQL/PostgreSQL) |
+|---|---|---|
+| Structure | Documents | Tables & Rows |
+| Schema | Flexible | Strict |
+| Joins | Embedding / $lookup | JOINs |
+| Query language | MongoDB Query Language | SQL |
+| Scalability | Horizontal (sharding) | Vertical |
+| Relationships | Embedding or referencing | Foreign keys |
+
+MongoDB is great for: flexible schemas, hierarchical data, rapid iteration. SQL is better for: complex relationships, transactions, strict data integrity.`,
+        tip: "💡 Don't just say 'MongoDB is better.' Interviewers respect candidates who know the tradeoffs and when to use each."
+      },
+      {
+        q: "What is Mongoose and what does it provide?",
+        diff: "easy",
+        a: `Mongoose is an Object Data Modeling (ODM) library for MongoDB in Node.js. It provides:
+• <strong>Schema definition</strong> — structure and validation on top of MongoDB's flexible docs
+• <strong>Models</strong> — classes to interact with collections
+• <strong>Validation</strong> — built-in and custom validators
+• <strong>Middleware (hooks)</strong> — pre/post hooks for save, find, etc.
+• <strong>Populate</strong> — reference population (like SQL joins)
+
+<pre>const userSchema = new mongoose.Schema({
+  name: { type: String, required: true, trim: true },
+  email: { type: String, required: true, unique: true },
+  age: { type: Number, min: 0, max: 120 },
+  createdAt: { type: Date, default: Date.now }
+});
+
+const User = mongoose.model('User', userSchema);</pre>`
+      },
+      {
+        q: "What are the main CRUD operations in MongoDB/Mongoose?",
+        diff: "easy",
+        a: `<pre>// CREATE
+const user = new User({ name: "Rahat", email: "r@r.com" });
+await user.save();
+// OR
+await User.create({ name: "Rahat", email: "r@r.com" });
+
+// READ
+await User.find({});                      // all users
+await User.find({ age: { $gte: 18 } });  // with filter
+await User.findById(id);                  // by ID
+await User.findOne({ email: "r@r.com" }); // first match
+
+// UPDATE
+await User.findByIdAndUpdate(id, { name: "Ahmed" }, { new: true });
+// new:true returns the updated doc, not the old one
+
+// DELETE
+await User.findByIdAndDelete(id);
+await User.deleteMany({ age: { $lt: 18 } });</pre>`,
+        tip: "💡 Always use { new: true } with findByIdAndUpdate if you need the updated document returned. Many juniors forget this."
+      },
+      {
+        q: "What are MongoDB query operators?",
+        diff: "med",
+        a: `<pre>// Comparison
+{ age: { $gt: 18 } }      // greater than
+{ age: { $gte: 18 } }     // greater than or equal
+{ age: { $lt: 65 } }      // less than
+{ age: { $ne: 0 } }       // not equal
+{ role: { $in: ['admin', 'mod'] } }   // in array
+{ role: { $nin: ['banned'] } }        // not in array
+
+// Logical
+{ $and: [{ age: { $gt: 18 } }, { active: true }] }
+{ $or: [{ city: 'Khulna' }, { city: 'Dhaka' }] }
+{ age: { $not: { $lt: 18 } } }
+
+// Array
+{ tags: { $all: ['js', 'react'] } }   // has all tags
+{ tags: { $size: 3 } }                 // array length
+{ tags: 'javascript' }                  // array contains
+
+// Text search (requires text index)
+{ $text: { $search: "react developer" } }</pre>`
+      },
+      {
+        q: "What is populate() in Mongoose and when do you use it?",
+        diff: "med",
+        a: `<code>populate()</code> replaces the stored ObjectId reference with the actual document from another collection — similar to a SQL JOIN.
+
+<pre>// Post schema
+const postSchema = new mongoose.Schema({
+  title: String,
+  author: { type: mongoose.Schema.Types.ObjectId, ref: 'User' }
+});
+
+// Without populate — returns { author: ObjectId("abc123") }
+const post = await Post.findById(id);
+
+// With populate — returns { author: { name: "Rahat", email: "..." } }
+const post = await Post.findById(id).populate('author', 'name email');
+// Second arg selects which fields to include</pre>`,
+        tip: "💡 Populate does multiple DB queries under the hood. For performance-critical code, use $lookup aggregation instead which is a single query."
+      },
+      {
+        q: "What is indexing in MongoDB and why does it matter?",
+        diff: "med",
+        a: `An index is a special data structure that stores a small portion of the collection's data in an easy-to-traverse form. Without an index, MongoDB performs a <strong>collection scan</strong> (checks every document). With an index, it can jump directly to matches.
+
+<pre>// Create indexes in Mongoose schema
+const userSchema = new mongoose.Schema({
+  email: { type: String, unique: true },   // auto-creates index
+  name: String,
+});
+userSchema.index({ name: 1 });              // ascending index
+userSchema.index({ name: 1, email: -1 });   // compound index
+userSchema.index({ bio: 'text' });          // text index for search</pre>
+
+Indexes speed up reads but slow down writes (because indexes must be updated). Don't over-index.`,
+        tip: "💡 Always index fields you query or sort on frequently. email, username, and foreign key references are the most common ones."
+      }
+    ]
+  },
+
+  html: {
+    label: "HTML & CSS",
+    icon: "🎨",
+    tag: "tag-html",
+    tagLabel: "HTML/CSS",
+    questions: [
+      {
+        q: "What is the CSS box model?",
+        diff: "easy",
+        a: `Every HTML element is a rectangular box composed of layers from inside out: Content → Padding → Border → Margin.
+
+<pre>div {
+  width: 200px;        /* content width */
+  padding: 16px;       /* inside spacing */
+  border: 2px solid;   /* border */
+  margin: 20px;        /* outside spacing */
+  
+  /* box-sizing: border-box makes width include padding + border */
+  box-sizing: border-box; /* almost always use this */
+}</pre>
+
+<strong>content-box</strong> (default): width = content only. Padding/border add to total size.
+<strong>border-box</strong>: width = content + padding + border. Much more intuitive. Use this always.`,
+        tip: "💡 Always add <code>*, *::before, *::after { box-sizing: border-box; }</code> to your CSS reset. Interviewers appreciate this knowledge."
+      },
+      {
+        q: "What is Flexbox and when do you use it?",
+        diff: "easy",
+        a: `Flexbox is a one-dimensional layout method for laying out items in rows OR columns. It gives children of a flex container flexible sizing and alignment.
+
+<pre>/* Container */
+.container {
+  display: flex;
+  flex-direction: row;          /* row | column */
+  justify-content: space-between; /* main axis alignment */
+  align-items: center;          /* cross axis alignment */
+  flex-wrap: wrap;              /* allow wrapping */
+  gap: 16px;
+}
+
+/* Children */
+.item {
+  flex: 1;        /* grow and shrink equally */
+  flex: 0 0 200px; /* don't grow, don't shrink, 200px */
+}</pre>
+
+Use for: navbars, centering elements, horizontal/vertical alignment, equal-height cards.`,
+        tip: "💡 The one thing that trips everyone up: justify-content aligns along the main axis (direction of flex-direction), align-items aligns perpendicular to it."
+      },
+      {
+        q: "What is CSS Grid and how is it different from Flexbox?",
+        diff: "med",
+        a: `CSS Grid is a two-dimensional layout system (rows AND columns simultaneously). Flexbox is one-dimensional (row OR column at a time).
+
+<pre>/* Grid container */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 3 equal columns */
+  grid-template-columns: 200px 1fr 2fr;  /* mixed sizing */
+  gap: 20px;
+}
+
+/* Grid child spanning */
+.item {
+  grid-column: 1 / 3;   /* span from line 1 to 3 */
+  grid-row: 1 / 2;
+}</pre>
+
+<strong>Use Flexbox for:</strong> component-level layout (nav items, card internals, button groups)
+<strong>Use Grid for:</strong> page-level layout (overall page structure, image galleries, dashboard layouts)`,
+        tip: "💡 They're not competitors — use both together. Grid for the page structure, Flexbox for items within each grid area."
+      },
+      {
+        q: "What is responsive design and how do you implement it?",
+        diff: "easy",
+        a: `Responsive design makes a webpage adapt its layout to different screen sizes using:
+
+1. <strong>Media queries</strong> — apply CSS based on screen width
+2. <strong>Relative units</strong> — %, em, rem, vw, vh instead of fixed px
+3. <strong>Flexible images</strong> — max-width: 100%
+4. <strong>Viewport meta tag</strong> — <code>&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;</code>
+5. <strong>Mobile-first approach</strong> — style for mobile first, then add media queries for larger screens
+
+<pre>/* Mobile first */
+.container { padding: 16px; }
+
+/* Tablet */
+@media (min-width: 768px) {
+  .container { padding: 32px; }
+}
+
+/* Desktop */
+@media (min-width: 1024px) {
+  .container { max-width: 1200px; margin: 0 auto; }
+}</pre>`,
+        tip: "💡 Always build mobile-first. min-width queries (mobile-first) are better than max-width queries (desktop-first). Tailwind CSS enforces this naturally."
+      },
+      {
+        q: "What is the difference between display: none, visibility: hidden, and opacity: 0?",
+        diff: "med",
+        a: `All three hide an element but differently:
+
+| Property | Space in layout | Events | Accessible |
+|---|---|---|---|
+| display: none | Removed | No | No |
+| visibility: hidden | Kept | No | No |
+| opacity: 0 | Kept | YES | Yes |
+
+<code>display: none</code> — completely removed from flow, no space taken.
+<code>visibility: hidden</code> — invisible but space is still reserved.
+<code>opacity: 0</code> — invisible, space reserved, and still receives mouse events (can be clicked).
+
+For animations, use <code>opacity</code> since <code>display</code> can't be transitioned.`,
+        tip: "💡 opacity: 0 is clickable — this causes subtle UX bugs. Combine with pointer-events: none if you don't want it clickable."
+      },
+      {
+        q: "What is CSS specificity and how does it work?",
+        diff: "med",
+        a: `Specificity determines which CSS rule applies when multiple rules target the same element. It's calculated as a score:
+
+<strong>Inline style:</strong> 1-0-0-0 (highest)
+<strong>ID selector (#id):</strong> 0-1-0-0
+<strong>Class, attribute, pseudo-class:</strong> 0-0-1-0
+<strong>Element, pseudo-element:</strong> 0-0-0-1
+<strong>!important:</strong> overrides all (use as last resort)
+
+<pre>/* Specificity: 0-0-0-1 */
+p { color: blue; }
+
+/* Specificity: 0-0-1-0 — wins over p */
+.text { color: red; }
+
+/* Specificity: 0-1-0-0 — wins over .text */
+#main { color: green; }
+
+/* Wins over everything (avoid using this) */
+p { color: purple !important; }</pre>`,
+        tip: "💡 Never use !important in production code if you can avoid it — it creates CSS specificity wars that are a nightmare to debug."
+      },
+      {
+        q: "What is semantic HTML and why does it matter?",
+        diff: "easy",
+        a: `Semantic HTML uses tags that convey meaning about the content, not just appearance. Instead of <code>&lt;div&gt;</code> for everything, you use tags that describe purpose.
+
+<pre>&lt;!-- Non-semantic (bad) --&gt;
+&lt;div class="header"&gt;
+  &lt;div class="nav"&gt;...&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Semantic (good) --&gt;
+&lt;header&gt;
+  &lt;nav&gt;...&lt;/nav&gt;
+&lt;/header&gt;
+&lt;main&gt;
+  &lt;article&gt;
+    &lt;section&gt;...&lt;/section&gt;
+  &lt;/article&gt;
+&lt;/main&gt;
+&lt;footer&gt;...&lt;/footer&gt;</pre>
+
+Other semantic tags: <code>aside</code>, <code>figure</code>, <code>figcaption</code>, <code>time</code>, <code>mark</code>, <code>details</code>.
+
+Benefits: accessibility (screen readers), SEO, code readability, browser rendering.`
+      }
+    ]
+  },
+
+  git: {
+    label: "Git & Version Control",
+    icon: "🔀",
+    tag: "tag-git",
+    tagLabel: "Git",
+    questions: [
+      {
+        q: "What are the most important Git commands every developer must know?",
+        diff: "easy",
+        a: `<pre>git init              # initialize repo
+git clone &lt;url&gt;      # copy remote repo
+git status            # check what changed
+git add .             # stage all changes
+git add &lt;file&gt;        # stage specific file
+git commit -m "msg"   # commit with message
+git push origin main  # push to remote
+git pull              # fetch + merge
+git fetch             # fetch without merging
+
+git branch                 # list branches
+git branch feature/login   # create branch
+git checkout feature/login  # switch branch
+git checkout -b feature/login # create + switch
+git merge feature/login    # merge into current branch
+
+git log --oneline    # compact commit history
+git diff             # show unstaged changes
+git stash            # temporarily save changes
+git stash pop        # restore stashed changes</pre>`
+      },
+      {
+        q: "What is the difference between git merge and git rebase?",
+        diff: "med",
+        a: `<strong>merge</strong> — combines two branches by creating a new merge commit. Preserves full history with branch structure.
+<strong>rebase</strong> — moves/replays your commits on top of another branch. Creates a linear history.
+
+<pre># Merge — creates a merge commit (3-way merge)
+git checkout main
+git merge feature/login    # adds merge commit
+
+# Rebase — replays feature commits on top of main
+git checkout feature/login
+git rebase main            # linear history, no merge commit</pre>
+
+Use <strong>merge</strong> for integrating completed features (preserves history).
+Use <strong>rebase</strong> for keeping a feature branch updated with main (clean linear history).
+
+<strong>Never rebase shared/public branches</strong> — it rewrites commit history and breaks teammates' work.`,
+        tip: "💡 The golden rule: never rebase commits that have been pushed to a shared branch."
+      },
+      {
+        q: "What is a .gitignore file?",
+        diff: "easy",
+        a: `<code>.gitignore</code> tells Git which files/directories to NOT track. Essential for keeping sensitive or unnecessary files out of your repository.
+
+<pre># .gitignore examples
+node_modules/       # dependencies (huge folder)
+.env                # secret keys and credentials
+dist/               # build output
+.DS_Store           # macOS system file
+*.log               # log files
+coverage/           # test coverage reports
+.next/              # Next.js build folder</pre>
+
+If you accidentally committed something that should be ignored:
+<pre>git rm --cached node_modules -r
+git commit -m "Remove node_modules from tracking"</pre>`,
+        tip: "💡 Use gitignore.io to generate a .gitignore for any tech stack. node_modules and .env are the two most important things to always ignore."
+      },
+      {
+        q: "What is the difference between git pull and git fetch?",
+        diff: "easy",
+        a: `<strong>git fetch</strong> — downloads changes from remote but does NOT apply them to your working directory. Safe to run anytime.
+<strong>git pull</strong> — does git fetch AND then git merge (or rebase). Immediately updates your current branch.
+
+<pre>git fetch origin        # see what changed remotely
+git log origin/main     # inspect before merging
+git merge origin/main   # apply when ready
+
+# vs
+git pull origin main    # fetch + merge in one step</pre>
+
+Best practice in teams: <code>fetch</code> → review → <code>merge</code>. This avoids accidental conflicts from unexpected remote changes.`
+      },
+      {
+        q: "How do you undo things in Git?",
+        diff: "med",
+        a: `<pre># Undo unstaged changes in a file
+git checkout -- filename
+git restore filename  # modern syntax
+
+# Undo staged changes (unstage, keep file changes)
+git reset HEAD filename
+git restore --staged filename
+
+# Undo last commit but keep changes staged
+git reset --soft HEAD~1
+
+# Undo last commit and unstage changes (keep file edits)
+git reset --mixed HEAD~1
+
+# Undo last commit and DISCARD all changes (destructive!)
+git reset --hard HEAD~1
+
+# Undo a commit that was already pushed (creates new commit)
+git revert &lt;commit-hash&gt;  # safe for shared branches</pre>`,
+        tip: "💡 Use 'git revert' for public commits. Never use 'git reset --hard' on pushed commits unless you want to cause chaos for your team."
+      }
+    ]
+  },
+
+  dsa: {
+    label: "DSA (Basics for Junior)",
+    icon: "🧮",
+    tag: "tag-dsa",
+    tagLabel: "DSA",
+    questions: [
+      {
+        q: "What is Big O notation? Give examples.",
+        diff: "easy",
+        a: `Big O notation describes how an algorithm's time or space requirements grow as input size (n) increases. It describes the worst case.
+
+<strong>Common complexities (best to worst):</strong>
+• <code>O(1)</code> — Constant. Array access by index, hash map lookup.
+• <code>O(log n)</code> — Logarithmic. Binary search.
+• <code>O(n)</code> — Linear. Looping through an array once.
+• <code>O(n log n)</code> — Merge sort, efficient sorts.
+• <code>O(n²)</code> — Nested loops, bubble sort.
+• <code>O(2ⁿ)</code> — Recursive Fibonacci (naive).
+• <code>O(n!)</code> — Permutations.
+
+<pre>// O(1) - no matter how big n is, same speed
+function getFirst(arr) { return arr[0]; }
+
+// O(n) - grows linearly with input
+function sum(arr) {
+  let total = 0;
+  for (let n of arr) total += n; // one loop
+  return total;
+}
+
+// O(n²) - nested loops
+function hasDuplicate(arr) {
+  for (let i = 0; i < arr.length; i++)
+    for (let j = i+1; j < arr.length; j++)
+      if (arr[i] === arr[j]) return true;
+}</pre>`,
+        tip: "💡 When you see nested loops on the same array, it's usually O(n²). Use a hashmap to often reduce it to O(n)."
+      },
+      {
+        q: "How would you reverse a string in JavaScript?",
+        diff: "easy",
+        a: `<pre>// Method 1: built-in (easiest)
+function reverse(str) {
+  return str.split('').reverse().join('');
+}
+
+// Method 2: for loop (shows manual thinking)
+function reverse(str) {
+  let result = '';
+  for (let i = str.length - 1; i >= 0; i--) {
+    result += str[i];
+  }
+  return result;
+}
+
+// Method 3: two-pointer (shows DSA knowledge)
+function reverse(str) {
+  const arr = str.split('');
+  let left = 0, right = arr.length - 1;
+  while (left < right) {
+    [arr[left], arr[right]] = [arr[right], arr[left]]; // swap
+    left++; right--;
+  }
+  return arr.join('');
+}</pre>`,
+        tip: "💡 Show the two-pointer approach even if they don't ask. Shows you think algorithmically, not just by using built-ins."
+      },
+      {
+        q: "What is the difference between a stack and a queue?",
+        diff: "easy",
+        a: `<strong>Stack</strong> — LIFO (Last In, First Out). Like a stack of plates — last plate placed is first removed.
+Operations: push (add to top), pop (remove from top).
+
+<strong>Queue</strong> — FIFO (First In, First Out). Like a queue at a shop — first person in is first served.
+Operations: enqueue (add to back), dequeue (remove from front).
+
+<pre>// Stack using array
+const stack = [];
+stack.push(1);     // [1]
+stack.push(2);     // [1, 2]
+stack.pop();       // returns 2, stack = [1]
+
+// Queue using array
+const queue = [];
+queue.push(1);     // [1]
+queue.push(2);     // [1, 2]
+queue.shift();     // returns 1, queue = [2]</pre>
+
+Real uses: Stack → function call stack, undo operations, browser history. Queue → task scheduling, BFS.`
+      },
+      {
+        q: "How do you check if a string is a palindrome?",
+        diff: "easy",
+        a: `A palindrome reads the same forwards and backwards. "racecar", "madam".
+
+<pre>// Method 1: reverse and compare
+function isPalindrome(str) {
+  const cleaned = str.toLowerCase().replace(/[^a-z0-9]/g, '');
+  return cleaned === cleaned.split('').reverse().join('');
+}
+
+// Method 2: two pointers (O(n) time, O(1) space)
+function isPalindrome(str) {
+  str = str.toLowerCase().replace(/[^a-z0-9]/g, '');
+  let left = 0, right = str.length - 1;
+  while (left < right) {
+    if (str[left] !== str[right]) return false;
+    left++; right--;
+  }
+  return true;
+}</pre>`,
+        tip: "💡 Always handle edge cases: case sensitivity, spaces, special characters. Interviewers check if you think of these without being told."
+      },
+      {
+        q: "What is a hash map and what is it used for?",
+        diff: "easy",
+        a: `A hash map (object/Map in JS) stores key-value pairs and allows O(1) average-case lookup, insert, and delete. This is what makes it so powerful for optimization.
+
+<pre>// Classic use: count frequency
+function countChars(str) {
+  const freq = {};
+  for (const char of str) {
+    freq[char] = (freq[char] || 0) + 1;
+  }
+  return freq;
+}
+// "aabbc" → { a:2, b:2, c:1 }
+
+// Classic use: two-sum problem
+function twoSum(nums, target) {
+  const seen = {};
+  for (let i = 0; i < nums.length; i++) {
+    const complement = target - nums[i];
+    if (seen[complement] !== undefined)
+      return [seen[complement], i];
+    seen[nums[i]] = i;
+  }
+}</pre>`,
+        tip: "💡 The pattern 'use a hashmap' solves 80% of O(n²) problems and brings them down to O(n). Internalize this."
+      },
+      {
+        q: "How do you find duplicates in an array?",
+        diff: "easy",
+        a: `<pre>// Method 1: Set (simplest)
+function hasDuplicate(arr) {
+  return new Set(arr).size !== arr.length;
+}
+
+// Method 2: find the duplicates themselves
+function findDuplicates(arr) {
+  const seen = new Set();
+  const duplicates = new Set();
+  for (const item of arr) {
+    if (seen.has(item)) duplicates.add(item);
+    else seen.add(item);
+  }
+  return [...duplicates];
+}
+
+// Method 3: frequency count
+function findDuplicates(arr) {
+  const freq = {};
+  const result = [];
+  for (const item of arr) freq[item] = (freq[item] || 0) + 1;
+  for (const [key, count] of Object.entries(freq))
+    if (count > 1) result.push(key);
+  return result;
+}</pre>`
+      },
+      {
+        q: "What is recursion and can you write a simple example?",
+        diff: "med",
+        a: `Recursion is when a function calls itself until it reaches a base case. Every recursive solution needs: 1) a base case (stop condition), 2) recursive call that moves toward the base case.
+
+<pre>// Factorial: n! = n * (n-1) * ... * 1
+function factorial(n) {
+  if (n <= 1) return 1;      // base case
+  return n * factorial(n-1); // recursive call
+}
+factorial(5); // 5*4*3*2*1 = 120
+
+// Sum of array using recursion
+function sum(arr) {
+  if (arr.length === 0) return 0;  // base case
+  return arr[0] + sum(arr.slice(1)); // take first + sum the rest
+}
+
+// Fibonacci
+function fib(n) {
+  if (n <= 1) return n;
+  return fib(n-1) + fib(n-2);
+}</pre>`,
+        tip: "💡 Always identify the base case first. Forgetting the base case = infinite recursion = stack overflow."
+      }
+    ]
+  },
+
+  system: {
+    label: "System Design (Junior Level)",
+    icon: "🏗️",
+    tag: "tag-system",
+    tagLabel: "System",
+    questions: [
+      {
+        q: "What is the client-server model?",
+        diff: "easy",
+        a: `The client-server model is an architecture where clients (browsers, apps) request resources/services, and servers provide them.
+
+Flow: Client sends HTTP request → Server processes it → Server sends HTTP response.
+
+<strong>Client:</strong> initiates requests, renders UI, typically stateless.
+<strong>Server:</strong> listens for requests, processes business logic, accesses database, returns responses.
+
+A single server can serve millions of clients. The server is the source of truth — never trust data from the client without validation.`,
+        tip: "💡 Always validate on the server even if you validate on the client. Client-side validation is just UX — server-side validation is security."
+      },
+      {
+        q: "What is the difference between SQL and NoSQL databases?",
+        diff: "easy",
+        a: `<strong>SQL (Relational):</strong> structured tables, fixed schema, relationships via foreign keys, ACID transactions, vertical scaling. Examples: PostgreSQL, MySQL.
+
+<strong>NoSQL:</strong> flexible schema, different data models (document, key-value, graph, column), horizontal scaling. Examples: MongoDB, Redis, Cassandra.
+
+<strong>Use SQL when:</strong> strong data consistency is required, complex relationships, financial transactions.
+
+<strong>Use NoSQL when:</strong> flexible/changing schema, massive scale, hierarchical data, caching (Redis).
+
+Most modern apps use both — SQL for primary data, Redis for caching/sessions.`,
+        tip: "💡 For a full-stack MERN role, you'll primarily use MongoDB, but know that PostgreSQL is also increasingly common in modern Node.js setups."
+      },
+      {
+        q: "What is caching and why is it used?",
+        diff: "easy",
+        a: `Caching stores frequently accessed data in fast storage (memory) to avoid re-computing or re-fetching it every time. It reduces latency and database load.
+
+<strong>Types:</strong>
+• <strong>Browser cache</strong> — stores CSS, JS, images locally (Cache-Control headers)
+• <strong>CDN cache</strong> — serves static assets from geographically closer servers
+• <strong>Application cache</strong> — Redis/Memcached for DB query results, session data
+• <strong>Database query cache</strong> — built-in to some DBs
+
+<pre>// Redis caching example concept
+async function getUser(id) {
+  const cached = await redis.get(\`user:\${id}\`);
+  if (cached) return JSON.parse(cached); // cache hit
+  
+  const user = await User.findById(id);  // cache miss - DB query
+  await redis.set(\`user:\${id}\`, JSON.stringify(user), 'EX', 3600); // cache 1hr
+  return user;
+}</pre>`,
+        tip: "💡 The two hardest problems in computer science: cache invalidation and naming things."
+      },
+      {
+        q: "What is a CDN and how does it help performance?",
+        diff: "easy",
+        a: `A CDN (Content Delivery Network) is a globally distributed network of servers that caches and delivers static assets (images, CSS, JS, videos) from a location geographically close to the user.
+
+Instead of all users fetching from your origin server in one location, they get served from the nearest CDN edge node — reducing latency dramatically.
+
+Benefits: faster load times globally, reduced origin server load, DDoS protection, automatic HTTPS.
+
+Examples: Cloudflare, AWS CloudFront, Vercel Edge, Bunny CDN.`
+      },
+      {
+        q: "What is the difference between authentication and sessions vs JWT?",
+        diff: "med",
+        a: `<strong>Session-based auth:</strong>
+1. User logs in → server creates session, stores it in DB/memory
+2. Sends session ID in cookie
+3. On each request, server looks up session in DB
+• Stateful — server must remember sessions
+• Easy to invalidate (delete session from DB)
+
+<strong>JWT auth:</strong>
+1. User logs in → server creates signed JWT
+2. Client stores token (memory/cookie)
+3. On each request, server verifies JWT signature
+• Stateless — no server storage needed
+• Hard to invalidate before expiry (use refresh token rotation)
+
+<strong>When to use:</strong>
+Sessions → traditional web apps, when you need instant logout.
+JWT → APIs, microservices, mobile apps.`,
+        tip: "💡 JWT is not inherently better than sessions. Sessions are fine for server-rendered apps. Use the right tool."
+      }
+    ]
+  },
+
+  behav: {
+    label: "Behavioral Questions",
+    icon: "🧠",
+    tag: "tag-behav",
+    tagLabel: "Behavioral",
+    questions: [
+      {
+        q: "Tell me about yourself.",
+        diff: "easy",
+        a: `Structure: Present → Past → Future. Keep it under 2 minutes.
+
+<em>Template:</em>
+"I'm [Name], a [role/background] who recently [relevant achievement]. I studied [degree] at [university] and have been building my skills in [tech stack]. I've [what you've built — projects, freelancing]. I'm now looking for an entry-level role where I can [contribute + grow]. I'm particularly drawn to [company/role] because [specific reason]."
+
+<em>Example for you:</em>
+"I'm Rahat, a final-year BBA Management student at National University Bangladesh who's been building full-stack web applications with the MERN stack for the past year. I've built [X project], which does [what it does], and I've been offering Figma-to-React conversion services on Fiverr. I'm looking for my first developer role where I can contribute real value and grow into a well-rounded full-stack developer."`,
+        tip: "💡 Mention 1-2 specific projects by name. 'I've built projects' is weak. 'I built a full-stack task manager with JWT auth and MongoDB' is strong."
+      },
+      {
+        q: "What is your biggest weakness?",
+        diff: "easy",
+        a: `The formula: real weakness → what you're actively doing about it → evidence of improvement.
+
+<strong>Never say:</strong> "I work too hard" or "I'm a perfectionist" — interviewers see through this instantly.
+
+<em>Good example:</em>
+"I used to struggle with estimating how long a task would take, which sometimes affected my planning. I started keeping a dev log tracking time spent on features vs my initial estimates, and I now break tasks into smaller chunks before estimating. My estimates are significantly more accurate now."
+
+<em>Alternative angle:</em>
+"I wasn't strong at reading code I didn't write — jumping into existing codebases was slow. I've been deliberately contributing to open-source projects to build that skill."`,
+        tip: "💡 The interviewer is testing self-awareness and growth mindset, not looking for a 'perfect' person. Be genuine."
+      },
+      {
+        q: "Describe a challenge you faced and how you solved it.",
+        diff: "easy",
+        a: `Use the <strong>STAR method:</strong>
+• <strong>S</strong>ituation — context/background
+• <strong>T</strong>ask — what you needed to accomplish
+• <strong>A</strong>ction — what YOU specifically did (not "we")
+• <strong>R</strong>esult — outcome with specifics
+
+<em>Example:</em>
+"While building my [project name], I needed to implement real-time notifications but had no experience with WebSockets. (S) My goal was to have it working within 3 days to meet my self-set deadline. (T) I broke it down: read the Socket.io docs, built a minimal test first, integrated it piece by piece, and debugged connection issues by isolating client vs server problems. (A) I got it working in 2.5 days, and that feature became the most-used part of the app. (R)"`,
+        tip: "💡 Always use 'I' not 'we' when describing YOUR contribution. Interviewers can't evaluate what the team did."
+      },
+      {
+        q: "Why do you want to work here?",
+        diff: "easy",
+        a: `Show you researched the company. Three angles to combine:
+
+1. <strong>The company's product/mission</strong> — "I use your product and specifically value X"
+2. <strong>The tech stack/engineering culture</strong> — "You're using [specific tech] and that aligns with what I'm building skills in"
+3. <strong>Growth opportunity</strong> — "Your size/stage means I'll have real ownership vs being a small cog"
+
+<strong>Avoid:</strong> "It's a great company" or "the salary is good" — both show zero research.
+
+<strong>Avoid:</strong> Saying the same answer for every company — interviewers can tell if you're reading from a generic script.`,
+        tip: "💡 Spend 15 minutes on the company's LinkedIn, recent blogs, product pages before any interview. It makes a huge impression on junior candidates who usually don't bother."
+      },
+      {
+        q: "Where do you see yourself in 5 years?",
+        diff: "easy",
+        a: `Show ambition but keep it realistic and aligned with the role. Interviewers want to know: will you stay, will you grow, are you self-aware?
+
+<em>Good answer:</em>
+"In 5 years, I want to be a confident mid-to-senior full-stack developer who can lead small projects and mentor newer developers. I want to have shipped real products that users rely on. I'd ideally still be growing with a company where I started as a junior — loyalty matters to me. I'm also interested in eventually bridging the gap between tech and business given my management background."
+
+<strong>Don't say:</strong> "I want to start my own company in 2 years" — makes them think you'll leave immediately.`,
+        tip: "💡 Mentioning your management/BBA background as a differentiator is smart here. It signals you can think beyond just code."
+      },
+      {
+        q: "How do you handle receiving critical feedback on your code?",
+        diff: "easy",
+        a: `Show maturity and that code review culture is something you embrace, not fear.
+
+<em>Template:</em>
+"I see code feedback as one of the fastest ways to grow. When I get a review comment, I try to first understand the 'why' — is it a performance concern, readability, convention? If I don't understand the reasoning, I ask. I separate my ego from my code — the code is not me, it's just a draft that can always be better.
+
+I actually set up a practice of reviewing my own code a day after writing it — I often catch things myself that I'd otherwise have to learn in a review."`,
+        tip: "💡 Never say 'I don't take it personally' without explaining your actual process. Actions speak louder than claims."
+      },
+      {
+        q: "Do you have any questions for us?",
+        diff: "easy",
+        a: `ALWAYS have questions. Not having questions signals disinterest. Prepare 3-4 and ask 2.
+
+<strong>Good questions:</strong>
+• "What does the onboarding process look like for a junior developer here?"
+• "What does a typical first week/month look like for this role?"
+• "How do developers here handle code reviews — what's the process?"
+• "What's the tech stack the team uses day-to-day?"
+• "What does success look like for this role after 90 days?"
+• "What's the biggest challenge the team is currently working on?"
+
+<strong>Avoid asking:</strong> salary (unless they bring it up), vacation days, or anything easily found on their website.`,
+        tip: "💡 The 90-day success question is powerful. It shows you're thinking about performance and not just 'getting the job.'"
+      },
+      {
+        q: "Tell me about a project you built and what you're most proud of.",
+        diff: "easy",
+        a: `Structure: What it is → Why you built it → How you built it → What challenged you → What you'd improve.
+
+<em>Template:</em>
+"I built [Project Name] — a [what it does in one sentence]. I built it because [real motivation, not 'for practice']. The tech stack was [stack]. The hardest part was [specific technical challenge], which I solved by [specific solution]. What I'm most proud of is [specific feature or decision]. If I rebuilt it today, I'd [improvement] because I've since learned [lesson]."
+
+Tip: Have 1-2 projects you know deeply enough to talk about for 5 minutes without notes. Deploy them. Have the GitHub link ready.`,
+        tip: "💡 'I built it for practice' is the weakest motivation. 'I built it because I had this problem and wanted to solve it' is compelling."
+      }
+    ]
+  }
+};
+
+// Render all questions
+let globalIndex = 0;
+const mainContent = document.getElementById('main-content');
+const allCards = [];
+
+function createCard(q, catKey, localIndex) {
+  const cat = data[catKey];
+  const globalIdx = ++globalIndex;
+  
+  const card = document.createElement('div');
+  card.className = 'q-card';
+  card.dataset.category = catKey;
+  card.dataset.idx = globalIdx;
+  
+  const diffClass = q.diff === 'easy' ? 'diff-easy' : q.diff === 'med' ? 'diff-med' : 'diff-hard';
+  const diffLabel = q.diff === 'easy' ? 'Easy' : q.diff === 'med' ? 'Medium' : 'Hard';
+  
+  card.innerHTML = `
+    <div class="q-header">
+      <div class="q-num">${String(globalIdx).padStart(2,'0')}</div>
+      <div class="q-text">${q.q}</div>
+      <div class="q-right">
+        <span class="difficulty ${diffClass}">${diffLabel}</span>
+        <span class="tag ${cat.tag}">${cat.tagLabel}</span>
+        <button class="check-btn" title="Mark as studied">✓</button>
+        <span class="chevron">▼</span>
+      </div>
+    </div>
+    <div class="q-body">
+      <div class="answer-label">▸ Answer</div>
+      <div class="answer-text">${q.a}</div>
+      ${q.tip ? `<div class="tip-box">${q.tip}</div>` : ''}
+    </div>
+  `;
+  
+  const header = card.querySelector('.q-header');
+  const checkBtn = card.querySelector('.check-btn');
+  
+  header.addEventListener('click', (e) => {
+    if (e.target === checkBtn) return;
+    card.classList.toggle('open');
+  });
+  
+  checkBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    card.classList.toggle('done');
+    updateProgress();
+    saveProgress();
+  });
+  
+  return card;
+}
+
+// Build DOM
+Object.entries(data).forEach(([catKey, catData]) => {
+  const section = document.createElement('div');
+  section.className = 'category-section';
+  section.dataset.category = catKey;
+  
+  section.innerHTML = `
+    <div class="category-header">
+      <span class="category-icon">${catData.icon}</span>
+      <span class="category-name">${catData.label}</span>
+      <span class="category-count">${catData.questions.length} questions</span>
+    </div>
+  `;
+  
+  catData.questions.forEach((q, i) => {
+    const card = createCard(q, catKey, i);
+    allCards.push(card);
+    section.appendChild(card);
+  });
+  
+  mainContent.appendChild(section);
+});
+
+mainContent.appendChild(document.getElementById('no-results') || (() => {
+  const d = document.createElement('div');
+  d.id = 'no-results';
+  d.className = 'no-results';
+  d.textContent = 'No questions match your search.';
+  return d;
+})());
+
+// Update counts
+document.getElementById('total-count').textContent = globalIndex;
+document.getElementById('visible-count').textContent = globalIndex;
+
+// Progress
+function updateProgress() {
+  const done = document.querySelectorAll('.q-card.done').length;
+  const total = allCards.length;
+  const pct = Math.round((done / total) * 100);
+  document.getElementById('done-count').textContent = done;
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('progress-pct').textContent = pct + '%';
+}
+
+// Persist to localStorage
+function saveProgress() {
+  const doneIds = [...document.querySelectorAll('.q-card.done')].map(c => c.dataset.idx);
+  localStorage.setItem('interview_prep_done', JSON.stringify(doneIds));
+}
+function loadProgress() {
+  try {
+    const saved = JSON.parse(localStorage.getItem('interview_prep_done') || '[]');
+    saved.forEach(idx => {
+      const card = document.querySelector(`.q-card[data-idx="${idx}"]`);
+      if (card) card.classList.add('done');
+    });
+    updateProgress();
+  } catch(e) {}
+}
+loadProgress();
+
+// Filter buttons
+const filterBtns = document.querySelectorAll('.filter-btn');
+let currentFilter = 'all';
+
+filterBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    filterBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentFilter = btn.dataset.filter;
+    applyFilters();
+  });
+});
+
+// Search
+const searchInput = document.getElementById('search');
+searchInput.addEventListener('input', applyFilters);
+
+function applyFilters() {
+  const query = searchInput.value.toLowerCase().trim();
+  const sections = document.querySelectorAll('.category-section');
+  let visibleCount = 0;
+  
+  sections.forEach(section => {
+    const catKey = section.dataset.category;
+    const catMatch = currentFilter === 'all' || currentFilter === catKey;
+    let sectionHasVisible = false;
+    
+    section.querySelectorAll('.q-card').forEach(card => {
+      const text = card.querySelector('.q-text').textContent.toLowerCase();
+      const bodyText = card.querySelector('.answer-text').textContent.toLowerCase();
+      const textMatch = !query || text.includes(query) || bodyText.includes(query);
+      const show = catMatch && textMatch;
+      card.style.display = show ? '' : 'none';
+      if (show) { visibleCount++; sectionHasVisible = true; }
+    });
+    
+    section.style.display = sectionHasVisible && catMatch ? '' : 'none';
+  });
+  
+  document.getElementById('visible-count').textContent = visibleCount;
+  const noResults = document.getElementById('no-results');
+  if (noResults) noResults.style.display = visibleCount === 0 ? 'block' : 'none';
+}
+
+// Keyboard shortcut: Ctrl+K to focus search
+document.addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+    e.preventDefault();
+    searchInput.focus();
+  }
+});
+</script>
+</body>
+</html>
